@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
+import Animator from "@/components/Animator";
 import { profile } from "@/data/profile";
 import { getSiteUrl } from "@/lib/utils";
 import "./globals.css";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${archivo.variable} ${kalam.variable} antialiased`}
     >
       <body>
+        <Animator />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -62,18 +64,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <header className="sticky top-3 z-10 mt-3 flex items-center justify-between rounded-xl border border-line bg-white p-1.5 sm:pl-5">
             <Link href="/" className="hidden text-lg font-bold tracking-[-0.02em] sm:block">{profile.name}</Link>
             <nav aria-label="Main" className="flex w-full items-center justify-between text-[0.9375rem] sm:w-auto sm:gap-1">
-              {["Projects", "Services", "About"].map((label) => (
+              {["Skills", "Projects", "Services", "About"].map((label) => (
                 <Link
                   key={label}
                   href={`/#${label.toLowerCase()}`}
-                  className="flex min-h-11 items-center rounded-lg px-2.5 hover:bg-soft sm:px-4"
+                  className="flex min-h-11 items-center rounded-lg px-1.5 hover:bg-soft sm:px-4"
                 >
                   {label}
                 </Link>
               ))}
               <Link
                 href="/#contact"
-                className="flex min-h-11 items-center rounded-lg bg-ink px-4 font-semibold text-white transition-colors hover:bg-accent"
+                className="flex min-h-11 items-center whitespace-nowrap rounded-lg bg-ink px-3 font-semibold sm:px-4 text-white transition-colors hover:bg-accent"
               >
                 Hire me
               </Link>

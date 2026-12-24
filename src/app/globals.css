@@ -3,9 +3,10 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
+  --color-page: #e4edf8;
   --color-ink: #16294d;
-  --color-muted: #55627a;
-  --color-line: #dfe4ea;
+  --color-muted: #4a5870;
+  --color-line: #c8d5e6;
   --color-mark: #93a0b3;
   --color-soft: #f4f6f9;
   --color-accent: #b3202f;
@@ -20,7 +21,7 @@ html {
 }
 
 body {
-  background: var(--color-white);
+  background: var(--color-page);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
@@ -45,7 +46,7 @@ p {
 }
 
 ::selection {
-  background: #d5e2f5;
+  background: #b9d0ef;
 }
 
 @utility link {
@@ -74,6 +75,7 @@ p {
   justify-content: center;
   min-height: 3rem;
   padding-inline: 1.6rem;
+  background: var(--color-white);
   border: 1px solid var(--color-ink);
   border-radius: 0.6rem;
   font-weight: 600;
@@ -95,5 +97,81 @@ p {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .drop {
+    animation: drop 900ms cubic-bezier(0.3, 1.4, 0.5, 1) 250ms backwards;
+  }
+
+  .write {
+    animation: write 700ms ease-out backwards;
+    animation-delay: calc(700ms + var(--i, 0) * 350ms);
+  }
+
+  [data-animate="play"] .ring-fill {
+    transition: stroke-dasharray 450ms ease-out calc(var(--i) * 35ms + var(--s) * 260ms);
+  }
+  [data-animate="wait"] .ring-fill {
+    stroke-dasharray: 0 300;
+    opacity: 0;
+  }
+
+  [data-animate="play"] .chart-dot {
+    transition: left 900ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 90ms);
+  }
+  [data-animate="wait"] .chart-dot {
+    left: 0 !important;
+  }
+
+  [data-animate="play"] .chart-range {
+    transition: opacity 400ms ease-out 1100ms;
+  }
+  [data-animate="wait"] .chart-range {
+    opacity: 0;
+  }
+
+  [data-animate="play"] .chart-remark {
+    transition: clip-path 1100ms ease-in-out 1100ms;
+    clip-path: inset(-20% 0 -20% 0);
+  }
+  [data-animate="wait"] .chart-remark {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+
+  .skill-logo {
+    transition: transform 250ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  li:hover > span > .skill-logo {
+    transform: scale(1.2) rotate(-6deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) rotate(-7deg);
+  }
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
   }
 }

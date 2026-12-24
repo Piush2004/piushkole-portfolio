@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import ResultFigure from "@/components/ResultFigure";
+import SkillBar from "@/components/SkillBar";
 import Tags from "@/components/Tags";
 import { profile } from "@/data/profile";
 
@@ -10,40 +12,49 @@ export default function Home() {
     <>
       <section className="grid items-center gap-x-14 gap-y-14 py-16 sm:py-24 lg:grid-cols-[1.35fr_1fr]">
         <div>
-          <h1 className="text-5xl leading-[1.02] tracking-[-0.035em] sm:text-7xl">Hi, I’m Piush.</h1>
-          <p className="mt-6 max-w-[34ch] text-xl leading-snug sm:text-2xl">{profile.headline}</p>
-          <p className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <h1 className="rise text-5xl leading-[1.02] tracking-[-0.035em] sm:text-7xl">Hi, I’m Piush.</h1>
+          <p style={{ "--i": 1 } as CSSProperties} className="rise mt-6 max-w-[34ch] text-xl leading-snug sm:text-2xl">{profile.headline}</p>
+          <p style={{ "--i": 2 } as CSSProperties} className="rise mt-9 flex flex-col gap-3 sm:flex-row">
             <a className="button button-primary" href="#contact">Hire me for a project</a>
             <a className="button" href="#projects">See my projects</a>
           </p>
-          <p className="mt-7 flex flex-wrap gap-x-7 gap-y-2">
+          <p style={{ "--i": 3 } as CSSProperties} className="rise mt-7 flex flex-wrap gap-x-7 gap-y-2">
             <a className="link" href={profile.socials.resume}>Résumé</a>
             <a className="link" href={profile.socials.github}>GitHub</a>
             <a className="link" href={profile.socials.linkedin}>LinkedIn</a>
           </p>
         </div>
 
-        <dl className="graph-paper rotate-[1.2deg] space-y-5 rounded-lg p-7 font-hand text-xl leading-snug sm:p-9">
-          <div>
+        <dl className="drop graph-paper rotate-[1.2deg] space-y-5 rounded-lg p-7 font-hand text-xl leading-snug sm:p-9">
+          <div style={{ "--i": 0 } as CSSProperties} className="write">
             <dt className="text-accent">Studying</dt>
             <dd>MSc Data Science at CHRIST University, till May 2027</dd>
           </div>
-          <div>
+          <div style={{ "--i": 1 } as CSSProperties} className="write">
             <dt className="text-accent">Working on</dt>
             <dd>Retrieval, language models, small fast neural networks</dd>
           </div>
-          <div>
+          <div style={{ "--i": 2 } as CSSProperties} className="write">
             <dt className="text-accent">Based in</dt>
             <dd>{profile.contact.location}</dd>
           </div>
-          <div>
+          <div style={{ "--i": 3 } as CSSProperties} className="write">
             <dt className="text-accent">Right now</dt>
             <dd>{profile.availability}</dd>
           </div>
         </dl>
       </section>
 
-      <section id="projects" aria-labelledby="projects-title" className="pt-8">
+      <section id="skills" aria-labelledby="skills-title" className="pt-4">
+        <h2 id="skills-title" className="text-4xl sm:text-5xl">Skills</h2>
+        <p className="mt-3 mb-9 max-w-[56ch] text-lg text-muted">
+          The fuller the ring, the more of my projects I’ve used it in.
+        </p>
+        <SkillBar />
+        <div className="mt-7"><Tags items={profile.methods} /></div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title" className="pt-28">
         <h2 id="projects-title" className="text-4xl sm:text-5xl">Projects</h2>
         <p className="mt-3 max-w-[56ch] text-lg text-muted">
           Things I’ve built and tested, with the result that mattered most in each.
@@ -132,18 +143,6 @@ export default function Home() {
           </div>
 
           <div>
-            <h3 className="text-2xl">Tools I use</h3>
-            <dl className="mt-5 space-y-5">
-              {profile.skills.map((group) => (
-                <div key={group.category}>
-                  <dt className="font-semibold">{group.category}</dt>
-                  <dd className="mt-2"><Tags items={group.items} /></dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div>
             <h3 className="text-2xl">Courses and certificates</h3>
             <ul className="mt-5 space-y-4">
               {profile.certifications.map((cert) => (
@@ -153,7 +152,10 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <h3 className="mt-11 text-2xl">Languages</h3>
+          </div>
+
+          <div>
+            <h3 className="text-2xl">Languages</h3>
             <p className="mt-4">{profile.student.languages}</p>
           </div>
         </div>

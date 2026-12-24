@@ -311,12 +311,16 @@ export const profile = {
     activity: "Member of the IEEE committee at CHRIST University, helping invite companies to its conference.",
     languages: "English, Hindi and Bengali",
   },
-  skills: [
-    { category: "Deep learning", items: ["PyTorch", "Quantization", "Model evaluation", "hls4ml"] },
-    { category: "LLMs and retrieval", items: ["RAG", "Hybrid search", "Reranking", "Embeddings", "Qdrant", "LangGraph", "Ollama"] },
-    { category: "Machine learning", items: ["scikit-learn", "LightGBM", "Time-series forecasting", "Backtesting", "MLflow", "OR-Tools"] },
-    { category: "Engineering", items: ["Python", "FastAPI", "SQL", "PostgreSQL", "Docker", "pytest", "Git", "TypeScript", "Next.js"] },
-    { category: "Data analysis", items: ["Pandas", "NumPy", "Power BI", "Excel"] },
+  methods: [
+    "RAG",
+    "Hybrid search",
+    "Reranking",
+    "AI agents",
+    "Model quantization",
+    "Model evaluation",
+    "Time-series forecasting",
+    "Constraint optimization",
+    "SQL",
   ],
   experience: [
     {
