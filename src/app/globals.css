@@ -7,6 +7,7 @@
   --color-muted: #55627a;
   --color-line: #dfe4ea;
   --color-mark: #93a0b3;
+  --color-soft: #f4f6f9;
   --color-accent: #7a1f35;
 
   --font-serif: var(--font-stix), Georgia, serif;
@@ -14,7 +15,7 @@
 }
 
 html {
-  scroll-padding-top: 2rem;
+  scroll-padding-top: 7rem;
 }
 
 body {
@@ -53,6 +54,30 @@ p {
   text-underline-offset: 0.2em;
   &:hover {
     text-decoration-thickness: 2px;
+  }
+}
+
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding-inline: 1.6rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 0.6rem;
+  font-weight: 600;
+  transition: background-color 150ms, color 150ms;
+  &:hover {
+    background: var(--color-soft);
+  }
+}
+
+@utility button-primary {
+  background: var(--color-ink);
+  color: var(--color-white);
+  &:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
   }
 }
 

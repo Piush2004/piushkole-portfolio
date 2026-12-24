@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ResultFigure from "@/components/ResultFigure";
+import Tags from "@/components/Tags";
 import { profile } from "@/data/profile";
 
 type Props = { params: Promise<{ id: string }> };
@@ -52,23 +54,31 @@ export default async function ProjectPage({ params }: Props) {
       <p className="mt-2 text-muted">{project.area}</p>
       <p className="mt-6 max-w-[58ch] text-lg">{project.description}</p>
       {project.credit && <p className="mt-3 text-muted">{project.credit}</p>}
-      <p className="mt-6 flex flex-wrap gap-x-7 gap-y-2">
-        <a className="link" href={project.githubUrl}>Code on GitHub</a>
-        {project.demoUrl && <a className="link" href={project.demoUrl}>Live results</a>}
+      <p className="mt-7 flex flex-wrap gap-3">
+        <a className="button button-primary" href={project.githubUrl}>Code on GitHub</a>
+        {project.demoUrl && <a className="button" href={project.demoUrl}>Live results</a>}
       </p>
 
-      <div className="my-14 max-w-[46rem]">
+      <div className="my-12 rounded-2xl border border-line p-6 sm:p-10">
         <ResultFigure figure={project.figure} />
       </div>
+      {project.screenshot && (
+        <Image
+          {...project.screenshot}
+          alt={project.screenshot.alt}
+          sizes="(max-width: 70rem) 100vw, 70rem"
+          className="mb-12 h-auto w-full rounded-2xl border border-line"
+        />
+      )}
 
       <Section title="Problem"><p>{project.problem}</p></Section>
       <Section title="What I built"><List items={project.approach} /></Section>
       <Section title="What I found"><List items={project.results} /></Section>
       <Section title="Limits"><p>{project.limits}</p></Section>
-      <Section title="Tools"><p>{project.techStack.join(", ")}</p></Section>
+      <Section title="Tools"><Tags items={project.techStack} /></Section>
 
       <p className="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-line pt-8">
-        <Link className="link" href="/#work">All projects</Link>
+        <Link className="link" href="/#projects">All projects</Link>
         <Link className="link" href={`/projects/${next.id}`}>Next: {next.title}</Link>
       </p>
     </article>

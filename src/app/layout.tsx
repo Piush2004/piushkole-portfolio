@@ -58,27 +58,32 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <div className="mx-auto max-w-[70rem] px-5 sm:px-8">
-          <header className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pt-7">
-            <Link href="/" className="font-serif text-xl font-medium">{profile.name}</Link>
-            <nav aria-label="Main" className="flex gap-6">
-              <Link href="/#work" className="hover:text-accent">Work</Link>
-              <Link href="/#background" className="hover:text-accent">Background</Link>
-              <Link href="/#contact" className="hover:text-accent">Contact</Link>
+          <header className="sticky top-4 z-10 mt-4 flex items-center justify-center rounded-full border border-line bg-white px-2 py-2 shadow-[0_6px_24px_-12px_rgb(20_35_59/0.25)] sm:justify-between sm:pl-7">
+            <Link href="/" className="hidden font-serif text-xl font-medium sm:block">{profile.name}</Link>
+            <nav aria-label="Main" className="flex text-[0.9375rem]">
+              {["Projects", "Skills", "Background", "Contact"].map((label) => (
+                <Link
+                  key={label}
+                  href={`/#${label.toLowerCase()}`}
+                  className="rounded-full px-3 py-2 hover:bg-soft hover:text-accent sm:px-4"
+                >
+                  {label}
+                </Link>
+              ))}
             </nav>
           </header>
 
           <main>{children}</main>
 
-          <footer id="contact" className="mt-24 border-t border-line pt-14 pb-16">
-            <h2 className="text-3xl">Contact</h2>
-            <p className="mt-3 max-w-[52ch] text-muted">
+          <footer id="contact" className="my-20 rounded-2xl border border-line px-6 py-14 text-center sm:py-20">
+            <h2 className="text-4xl">Get in touch</h2>
+            <p className="mx-auto mt-4 max-w-[48ch] text-muted">
               I’m based in {profile.contact.location} and open to internships and full-time roles in AI and machine learning.
             </p>
-            <p className="mt-6 flex flex-wrap gap-x-7 gap-y-3">
-              <a className="link" href={`mailto:${profile.contact.emails[0]}`}>{profile.contact.emails[0]}</a>
-              <a className="link" href={profile.socials.linkedin}>LinkedIn</a>
-              <a className="link" href={profile.socials.github}>GitHub</a>
-              <a className="link" href={profile.socials.resume}>Résumé</a>
+            <p className="mt-8 flex flex-wrap justify-center gap-3">
+              <a className="button button-primary" href={`mailto:${profile.contact.emails[0]}`}>{profile.contact.emails[0]}</a>
+              <a className="button" href={profile.socials.linkedin}>LinkedIn</a>
+              <a className="button" href={profile.socials.github}>GitHub</a>
             </p>
           </footer>
         </div>

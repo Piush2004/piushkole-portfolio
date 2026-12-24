@@ -28,6 +28,7 @@ export type Project = {
   credit?: string;
   techStack: string[];
   figure: Figure;
+  screenshot?: { src: string; alt: string; width: number; height: number };
   githubUrl: string;
   demoUrl?: string;
 };
@@ -75,6 +76,12 @@ const projects: Project[] = [
         { label: "Hybrid, fused reranker", value: 0.05, display: "5%" },
         { label: "With call graph", value: 0.55, display: "55%", highlight: true },
       ],
+    },
+    screenshot: {
+      src: "/images/codeatlas-ask.jpg",
+      alt: "CodeAtlas answering a question about the click library, with numbered citations beside the cited source code",
+      width: 1280,
+      height: 808,
     },
     githubUrl: "https://github.com/Piush2004/codeatlas",
   },
