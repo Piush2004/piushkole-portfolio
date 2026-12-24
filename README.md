@@ -4,12 +4,12 @@ Source code for my professional portfolio, presenting applied AI, machine learni
 
 ## Live site
 
-[piushkole.com](https://piushkole.com)
+[piushkole-portfolio.vercel.app](https://piushkole-portfolio.vercel.app)
 
 ## Architecture
 
 - **Framework:** Next.js App Router, React and TypeScript
-- **Styling:** Tailwind CSS and Framer Motion
+- **Styling:** Tailwind CSS
 - **Profile data:** `src/data/profile.ts` is the central source for project, experience and education content.
 - **Validation:** `scripts/validate-profile.ts` checks required fields and link format before the production build.
 - **Deployment:** Vercel

@@ -1,67 +1,63 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #F6F5F1;
-  --color-foreground: #1B1D1F;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #14233b;
+  --color-muted: #55627a;
+  --color-line: #dfe4ea;
+  --color-mark: #93a0b3;
+  --color-accent: #7a1f35;
 
-  --color-primary: #1F5FD6;
-  --color-primary-foreground: #ffffff;
-
-  /* Semantic "verified / active / shipped" signal. Use only for real status,
-     never decoratively. */
-  --color-secondary: #1C8056;
-  --color-secondary-foreground: #ffffff;
-
-  /* Semantic "research in progress / caution" signal. Use only for real status. */
-  --color-caution: #B5540A;
-  --color-caution-foreground: #ffffff;
-
-  --color-card: #FBFAF7;
-  --color-card-foreground: #1B1D1F;
-
-  --color-border: #DEDBD3;
-  --color-input: #DEDBD3;
-  --color-ring: #1F5FD6;
-
-  --color-muted: #ECE8E0;
-  --color-muted-foreground: #6B6F76;
-
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-stix), Georgia, serif;
+  --font-sans: var(--font-public), system-ui, sans-serif;
 }
 
-:root {
-  --background: #F6F5F1;
-  --foreground: #1B1D1F;
+html {
+  scroll-padding-top: 2rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-white);
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  overflow-x: hidden;
-  background-color: #F6F5F1;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 ::selection {
-  background: rgba(31, 95, 214, 0.15);
-  color: #1B1D1F;
+  background: #f0dfe3;
 }
 
-/* Lenis smooth scrolling requires some base styles occasionally */
-html.lenis {
-  height: auto;
+@utility link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return ["agentix", "cartsync-ai"].map((id) => ({
+      source: `/projects/${id}`,
+      destination: "/#work",
+      permanent: false,
+    }));
+  },
 };
 
 export default nextConfig;

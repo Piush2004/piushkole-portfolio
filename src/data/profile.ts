@@ -1,218 +1,315 @@
+export type Point = {
+  label: string;
+  value: number;
+  display: string;
+  range?: [number, number];
+  highlight?: boolean;
+};
+
+export type Figure = {
+  title: string;
+  note: string;
+  domain: [number, number];
+  ticks: { value: number; label: string }[];
+  reference?: { value: number; label: string };
+  points: Point[];
+};
+
+export type Project = {
+  id: string;
+  title: string;
+  area: string;
+  description: string;
+  finding: string;
+  problem: string;
+  approach: string[];
+  results: string[];
+  limits: string;
+  credit?: string;
+  techStack: string[];
+  figure: Figure;
+  githubUrl: string;
+  demoUrl?: string;
+};
+
+const projects: Project[] = [
+  {
+    id: "codeatlas",
+    title: "CodeAtlas",
+    area: "Retrieval and LLMs",
+    description:
+      "Ask a question about any GitHub repository and get an answer cited to the exact file and line.",
+    finding:
+      "Adding the call graph raised multi-hop retrieval from 5% to 55%. Reranking alone made the top result worse, so I fused its ranking with the search ranking instead.",
+    problem:
+      "People ask about unfamiliar code in plain English, without knowing the function names. Keyword search misses those questions, and vector search misses answers spread over several functions that look nothing alike.",
+    approach: [
+      "Split code by structure with tree-sitter, so every chunk is a function, method or class with exact line numbers.",
+      "Combined code embeddings with BM25 over split identifiers, then fused a cross-encoder reranker with the search ranking.",
+      "Added callers and callees of the top hits from a call graph, for questions that span functions.",
+      "Validated every citation the local model returns, and let it answer “not found” instead of guessing.",
+      "Built an evaluation harness that compares six retrieval configurations on two open-source repositories.",
+    ],
+    results: [
+      "On pallets/click (80 questions), Recall@5 rose from 0.38 with keyword search to 0.65 with the full pipeline.",
+      "Both functions needed for a multi-hop question reached the context 55% of the time, up from 5% without the graph.",
+      "Off-topic questions were refused 88 to 100% of the time.",
+    ],
+    limits:
+      "Citing is still the weak point: answers cite the correct code 53 to 67% of the time with a 9B local model, measured on 15 questions per repository.",
+    techStack: ["Python", "Qdrant", "tree-sitter", "BM25", "Cross-encoder reranking", "Ollama", "Docker"],
+    figure: {
+      title: "Multi-hop questions with all the needed code retrieved",
+      note: "pallets/click, 20 multi-hop questions, 8 chunks of context",
+      domain: [0, 0.6],
+      ticks: [
+        { value: 0, label: "0%" },
+        { value: 0.2, label: "20%" },
+        { value: 0.4, label: "40%" },
+        { value: 0.6, label: "60%" },
+      ],
+      points: [
+        { label: "Keyword (BM25)", value: 0, display: "0%" },
+        { label: "Embeddings", value: 0.1, display: "10%" },
+        { label: "Hybrid", value: 0.05, display: "5%" },
+        { label: "Hybrid, fused reranker", value: 0.05, display: "5%" },
+        { label: "With call graph", value: 0.55, display: "55%", highlight: true },
+      ],
+    },
+    githubUrl: "https://github.com/Piush2004/codeatlas",
+  },
+  {
+    id: "hep-trigger-quantization",
+    title: "HEP-Trigger Quantization Lab",
+    area: "Deep learning and model compression",
+    description:
+      "A reproducible benchmark of how far a neural network can be compressed before it stops classifying particle jets well.",
+    finding:
+      "Six-bit weights cost almost nothing. Four-bit weights broke the model, and quantization-aware training recovered about 80% of that loss.",
+    problem:
+      "Collider triggers decide which events to keep within microseconds, on hardware with tight limits. Lower-precision weights help a network fit, but the accuracy cost has to be measured for each model and bit width.",
+    approach: [
+      "Trained PyTorch classifiers on the public hls4ml jet-tagging dataset, using 16 features and 5 jet classes.",
+      "Compared post-training quantization with quantization-aware training at 8, 6 and 4 bits, over five random seeds.",
+      "Repeated the study on a second, larger architecture to check that the pattern held.",
+      "Checked fixed-point behaviour with hls4ml C-simulation.",
+    ],
+    results: [
+      "INT8 matched full precision to within 0.0001 ROC-AUC, at roughly a quarter of the weight storage.",
+      "INT4 after training lost 0.052 ROC-AUC. Training with quantization cut that loss to 0.010.",
+      "An early mixed-precision result had been chosen on test data. I excluded it and reran the selection on validation data, where uniform INT6 won.",
+    ],
+    limits:
+      "The data is simulated, the networks are small, and there is no FPGA synthesis or physical measurement. A gradient-boosted tree baseline is more accurate than the network; the case for the network is hardware deployment.",
+    techStack: ["PyTorch", "Quantization (PTQ, QAT)", "hls4ml", "scikit-learn", "FastAPI", "pytest", "Docker"],
+    figure: {
+      title: "ROC-AUC by weight precision",
+      note: "Mean of five seeds, bars show one standard deviation. Axis starts at 0.84.",
+      domain: [0.84, 0.96],
+      ticks: [
+        { value: 0.84, label: "0.84" },
+        { value: 0.88, label: "0.88" },
+        { value: 0.92, label: "0.92" },
+        { value: 0.96, label: "0.96" },
+      ],
+      points: [
+        { label: "Full precision", value: 0.9343, display: "0.934", range: [0.9332, 0.9354] },
+        { label: "INT8", value: 0.9342, display: "0.934", range: [0.9331, 0.9353] },
+        { label: "INT6", value: 0.9329, display: "0.933", range: [0.9315, 0.9343] },
+        { label: "INT4", value: 0.8819, display: "0.882", range: [0.8511, 0.9127] },
+        { label: "INT4, trained for it", value: 0.9246, display: "0.925", range: [0.9228, 0.9264], highlight: true },
+      ],
+    },
+    githubUrl: "https://github.com/Piush2004/hep-trigger-quantization-lab",
+    demoUrl: "https://piush2004.github.io/hep-trigger-quantization-lab/",
+  },
+  {
+    id: "synthetic-silence",
+    title: "Synthetic Silence",
+    area: "NLP research",
+    description:
+      "A study of whether embedding density can reveal when a language model lacks evidence, plus a Chrome extension that checks claims against sources.",
+    finding:
+      "It can’t. The signal was barely above chance on one dataset and reversed on another, so the extension relies on retrieved sources instead.",
+    problem:
+      "Language models state unsupported claims with full confidence. A cheap signal taken from the embedding space would be a convenient warning, but only if it holds outside the dataset it was found on.",
+    approach: [
+      "Measured nearest-neighbour density of claims against a FEVER reference set.",
+      "Tested the same signal on AVeriTeC, a set of naturally occurring claims.",
+      "Matched claims on length and vocabulary to rule out simple explanations for the reversal.",
+      "Built a FastAPI service and Chrome extension that extract claims, search Wikipedia and OpenAlex, and return a verdict for each one.",
+    ],
+    results: [
+      "AUROC was 0.546 on FEVER and 0.355 on AVeriTeC, where 0.5 is chance.",
+      "Matching claims did not remove the reversal, which stayed at 0.335.",
+      "On 100 FEVER claims, switching retrieval to Wikipedia raised accuracy on supported and refuted claims from 67% to 80%.",
+    ],
+    limits:
+      "Overall verdict accuracy is 55% on 100 claims, because the default mode never answers “not enough information”. A second mode that does is built, but its evaluation is incomplete.",
+    credit: "Built with Thrilok Manjunath.",
+    techStack: ["Python", "Sentence embeddings", "NLI", "FastAPI", "TypeScript", "Chrome extension"],
+    figure: {
+      title: "How well density separates claims (AUROC)",
+      note: "Bars show 95% confidence intervals",
+      domain: [0.1, 0.7],
+      ticks: [
+        { value: 0.1, label: "0.1" },
+        { value: 0.3, label: "0.3" },
+        { value: 0.5, label: "0.5" },
+        { value: 0.7, label: "0.7" },
+      ],
+      reference: { value: 0.5, label: "chance" },
+      points: [
+        { label: "FEVER", value: 0.5463, display: "0.546", range: [0.5366, 0.5564] },
+        { label: "AVeriTeC", value: 0.3545, display: "0.355", range: [0.2925, 0.4215], highlight: true },
+        { label: "AVeriTeC, matched", value: 0.3353, display: "0.335", range: [0.2007, 0.4804], highlight: true },
+      ],
+    },
+    githubUrl: "https://github.com/Piush2004/synthetic-silence",
+  },
+  {
+    id: "question-paper-intelligence",
+    title: "Question Paper Intelligence",
+    area: "LLMs with constraint optimization",
+    description:
+      "Drafts university exam papers that follow a required structure, for a faculty member to review and approve.",
+    finding:
+      "A solver plans the paper and the language model only writes the questions. That passed every structural check in 9 of 9 pilot runs; prompting alone passed none.",
+    problem:
+      "An exam paper has hard rules on marks, course outcomes, difficulty mix and alternative questions. A language model asked for a whole paper returns the wrong number of questions and marks that don’t add up.",
+    approach: [
+      "Parsed real past papers into questions with marks, course outcomes and difficulty levels.",
+      "Used the OR-Tools CP-SAT solver to allocate every slot, and to reject impossible blueprints with a reason.",
+      "Generated several candidates per slot with a local 7B model, then filtered copies and ranked the rest.",
+      "Rendered PDF and Word files and parsed them back to confirm the format survived.",
+    ],
+    results: [
+      "The full system passed all structural checks in 9 of 9 runs, against 2 of 9 for retrieval with prompting.",
+      "None of its questions matched a past question exactly or at 0.80 embedding similarity or higher.",
+      "No difficulty classifier I trained beat a simple verb rule, so none is deployed.",
+    ],
+    limits:
+      "This is a small pilot with no faculty rating, and the system is built to satisfy the checks it is scored on. It shows structural reliability, not better questions. A later full-paper test failed a content-completeness check.",
+    techStack: ["Python", "OR-Tools CP-SAT", "RAG", "Qwen2.5 7B", "Ollama", "scikit-learn", "React"],
+    figure: {
+      title: "Pilot runs passing every structural check",
+      note: "Three target papers, three seeds each",
+      domain: [0, 9],
+      ticks: [
+        { value: 0, label: "0" },
+        { value: 3, label: "3" },
+        { value: 6, label: "6" },
+        { value: 9, label: "9 runs" },
+      ],
+      points: [
+        { label: "Copy past questions", value: 0, display: "0" },
+        { label: "Prompt only", value: 0, display: "0" },
+        { label: "Retrieval and prompt", value: 2, display: "2" },
+        { label: "Solver and model", value: 9, display: "9", highlight: true },
+      ],
+    },
+    githubUrl: "https://github.com/Piush2004/christ-question-paper-generator",
+  },
+  {
+    id: "qsci-platform",
+    title: "QSCI Supply Chain Intelligence",
+    area: "Forecasting and optimization",
+    description:
+      "Retail demand forecasting and delivery routing, comparing classical machine learning with quantum methods.",
+    finding:
+      "LightGBM trained on the full history had the lowest error. My first quantum result looked better than it was because of a data leak, which I found and corrected.",
+    problem:
+      "Quantum machine learning is often compared with weak baselines. I wanted a fair test on real retail demand, using the same target, the same horizon and no information from the future.",
+    approach: [
+      "Built LightGBM quantile forecasts on M5 retail data, evaluated with rolling-origin backtests.",
+      "Trained variational quantum regressors on 4, 8 and 12 qubits in a simulator.",
+      "Audited the quantum pipeline and found that test-day features were using real future sales. I reran everything without them.",
+      "Compared QAOA and simulated annealing with OR-Tools on delivery routing.",
+    ],
+    results: [
+      "LightGBM reduced error by 28% against a seasonal baseline in a five-fold backtest.",
+      "Corrected quantum error was 31 to 35%, against 26% for LightGBM on the full history. Over 14 test days the difference was not statistically significant.",
+      "Given only the short window the quantum model could handle, LightGBM did worse, at 45%.",
+    ],
+    limits:
+      "Forecasting results come from one product series and 14 test days, on a simulator. They say nothing general about quantum advantage in either direction.",
+    techStack: ["LightGBM", "Qiskit", "OR-Tools", "MLflow", "FastAPI", "Next.js"],
+    figure: {
+      title: "Forecast error (wMAPE, lower is better)",
+      note: "One M5 series, 14-day horizon",
+      domain: [0, 50],
+      ticks: [
+        { value: 0, label: "0%" },
+        { value: 25, label: "25%" },
+        { value: 50, label: "50%" },
+      ],
+      points: [
+        { label: "LightGBM, full history", value: 25.56, display: "25.6%", highlight: true },
+        { label: "Quantum, 8 qubits", value: 31.06, display: "31.1%" },
+        { label: "Seasonal baseline", value: 37.15, display: "37.2%" },
+        { label: "LightGBM, short window", value: 45.41, display: "45.4%" },
+      ],
+    },
+    githubUrl: "https://github.com/Piush2004/qsci-supply-chain-intelligence",
+  },
+];
+
 export const profile = {
   name: "Piush Kole",
-  role: "Applied AI Engineer & Data Science Student",
-  headline: "Building reliable AI products and reproducible ML experiments.",
-  summary: "MSc Data Science student at CHRIST (Deemed to be University), focused on applied AI engineering, retrieval-augmented generation, model evaluation and data engineering. I build Python and FastAPI systems with measurable experiments, testable workflows and documented limitations. Open to early-career AI, ML and data engineering opportunities.",
+  role: "AI Engineer",
+  headline: "I build machine learning systems and measure whether they work.",
+  summary:
+    "I’m an MSc Data Science student at CHRIST University, Bengaluru, working on retrieval, language models and efficient deep learning. I’m looking for AI and machine learning engineering roles.",
   contact: {
-    emails: ["piushkole2004@gmail.com", "piush.kole@msds.christuniversity.in"],
-    location: "Bengaluru, Karnataka",
+    emails: ["piushkole2004@gmail.com"],
+    location: "Bengaluru, India",
   },
   socials: {
     linkedin: "https://www.linkedin.com/in/piush-kole2004",
     github: "https://github.com/Piush2004",
-    resume: "https://docs.google.com/document/d/1DxGUISXkduRf9FkUJ4y02JXdnq2oEfKtZBRZhSb4_Po/export?format=pdf"
+    resume:
+      "https://docs.google.com/document/d/1DxGUISXkduRf9FkUJ4y02JXdnq2oEfKtZBRZhSb4_Po/export?format=pdf",
   },
-  github: {
-    username: "Piush2004",
-    public_repos: 26,
-    followers: 3,
-    following: 1,
-    stars: 0,
-    commits: 154
-  },
-  education: [
-    {
-      degree: "M.Sc. Data Science",
-      university: "CHRIST (Deemed to be University), Bengaluru",
-      duration: "Jul 2025 – May 2027 (Expected)",
-      status: "Pursuing",
-      grade: "57.2%",
-      coursework: ["Machine Learning", "Deep Learning", "Computer Vision", "Data Structures"]
-    },
-    {
-      degree: "B.Sc (Honours) Data Science",
-      university: "Techno India University, Kolkata",
-      duration: "May 2022 – Apr 2025",
-      status: "Graduated",
-      grade: "69.67%",
-      coursework: []
-    }
+  github: { username: "Piush2004" },
+  projects,
+  skills: [
+    { category: "Deep learning", items: ["PyTorch", "Quantization", "Model evaluation", "hls4ml"] },
+    { category: "LLMs and retrieval", items: ["RAG", "Hybrid search", "Reranking", "Embeddings", "Qdrant", "LangGraph", "Ollama"] },
+    { category: "Machine learning", items: ["scikit-learn", "LightGBM", "Time-series forecasting", "Backtesting", "MLflow", "OR-Tools"] },
+    { category: "Engineering", items: ["Python", "FastAPI", "SQL", "PostgreSQL", "Docker", "pytest", "Git", "TypeScript", "Next.js"] },
+    { category: "Data analysis", items: ["Pandas", "NumPy", "Power BI", "Excel"] },
   ],
   experience: [
     {
       title: "Data Executive Intern",
-      company: "Cybertoss Pvt. Ltd.",
-      location: "Kolkata (Onsite)",
+      company: "Cybertoss Pvt. Ltd., Kolkata",
       duration: "Jun 2024 – May 2025",
-      type: "Internship",
-      description: "Managed data operations, focusing on extracting actionable business intelligence and driving lead generation.",
-      impact: "Automated data collection and cleaning pipelines, improving lead qualification accuracy and reducing manual reporting time.",
-      responsibilities: [
-        "Collected, cleaned, and managed large datasets, ensuring high data quality, accuracy, and consistency for analysis and reporting.",
-        "Conducted data research and gathered information from multiple sources to generate actionable insights and support data-driven decision-making.",
-        "Improved data processing workflows and collaborated with cross-functional teams to deliver analytical projects efficiently and on time."
-      ],
-      technologies: ["Python", "SQL", "Pandas", "Excel"]
+      description:
+        "Collected, cleaned and managed large datasets for analysis and reporting, and improved the team’s data processing workflows.",
     },
     {
       title: "Summer Intern",
-      company: "RemarkSkill — KSHITIJ, IIT Kharagpur",
-      location: "Remote",
+      company: "RemarkSkill, KSHITIJ, IIT Kharagpur",
       duration: "Jun 2024",
-      type: "Internship",
-      description: "Completed intensive training in Python for data analysis and data visualization using Power BI.",
-      impact: "Strengthened practical data storytelling and reporting skills by applying hands-on techniques to real-world datasets.",
-      responsibilities: [
-        "Analyzed datasets using Python (Pandas, Matplotlib, NumPy).",
-        "Built interactive data visualizations using Power BI."
-      ],
-      technologies: ["Python", "Pandas", "Power BI", "Matplotlib"]
-    }
+      description: "Trained in data analysis with Python and built interactive reports in Power BI.",
+    },
   ],
-  projects: [
+  education: [
     {
-      id: "agentix",
-      title: "Agentix AI",
-      subtitle: "AI-Powered Multi-Agent Data Intelligence Platform",
-      description: "An AI-powered multi-agent data science platform for automated data cleaning, exploratory analysis, AutoML, explainability, and intelligent business insights.",
-      problem: "Data analysis workflows require switching between various tools for cleaning, analysis, and visualization, heavily reducing productivity for data teams.",
-      solution: "Developed Agentix, a unified intelligent system utilizing autonomous agents to assist in end-to-end data processing, answering analytical queries via LLMs.",
-      features: [
-        "Multi-Agent Orchestration",
-        "Automated Data Cleaning",
-        "Exploratory Data Analysis",
-        "LLM-Powered Querying",
-        "Interactive Dashboard",
-        "Local Model Support via Ollama"
-      ],
-      techStack: ["Python", "LangGraph", "Ollama", "Streamlit", "Pandas", "LLMs", "LangChain"],
-      architecture: ["User", "Streamlit", "Agent Orchestrator", "LangGraph", "LLM", "Pandas Engine", "Response"],
-      challenges: "Managing context sizes for large datasets in local LLMs and designing robust tools for the autonomous agents to successfully execute Pandas commands without hallucination.",
-      lessonsLearned: "Learned how to effectively orchestrate multiple AI agents and manage state across complex data analysis workflows.",
-      futureScope: "Integration with cloud databases, adding advanced AutoML capabilities, and offering an API layer for enterprise integrations.",
-      image: "/images/agentix_premium.jpg",
-      githubUrl: "https://github.com/Piush2004/agentix-data-science-platform" as string | null,
-      demoUrl: null,
-      type: "Public Repository",
-      status: "Active"
+      degree: "MSc Data Science",
+      university: "CHRIST (Deemed to be University), Bengaluru",
+      duration: "Jul 2025 – May 2027 (expected)",
     },
     {
-      id: "cartsync-ai",
-      title: "CartSync AI",
-      subtitle: "AI-Powered Body Measurement & Size Recommendation",
-      description: "A private fashion-technology prototype exploring camera-assisted fit estimation, brand-specific sizing and explainable product recommendations.",
-      problem: "Online shoppers can't tell if a garment will actually fit, which drives guesswork, high return rates, and lost trust in a brand's sizing.",
-      solution: "Explores pose-based measurement estimates, calibration and a sizing engine that maps measurements to product size charts. The web interface uses Next.js and the backend uses FastAPI.",
-      features: [
-        "Dual-Image Measurement Pipeline",
-        "MediaPipe Pose Estimation",
-        "Brand-Specific Size Charts",
-        "Explainable Fit Recommendations",
-        "Image Quality Checks (lighting, blur, occlusion)",
-        "Outfit & Product Comparison"
-      ],
-      techStack: ["Next.js", "FastAPI", "MediaPipe", "Tailwind CSS"],
-      architecture: ["Guided Capture", "Pose Estimation", "Calibration", "Sizing Engine", "Fit Recommendation"],
-      challenges: "Calibrating body measurements from two ordinary phone photos with no reference object, correcting for camera angle and lens distortion, and catching bad input (poor lighting, occlusion) before it reaches the sizing engine.",
-      lessonsLearned: "Learned to separate approximate measurements, confidence and user review from the recommendation layer. Real-world accuracy remains a validation goal.",
-      futureScope: "Expanding the brand size-chart library, adding outfit generation, and tightening the calibration pipeline for more camera conditions.",
-      image: "/images/body_measurement_premium.jpg",
-      githubUrl: null as string | null,
-      demoUrl: null,
-      type: "Private Prototype",
-      status: "Active"
+      degree: "BSc (Honours) Data Science",
+      university: "Techno India University, Kolkata",
+      duration: "May 2022 – Apr 2025",
     },
-    {
-      id: "synthetic-silence",
-      title: "Synthetic Silence",
-      subtitle: "Evidence-Grounded Claim Checking for LLM Output",
-      description: "A Chrome extension and backend that extracts claims from LLM-generated text, retrieves evidence from Wikipedia and OpenAlex, and returns a verdict per claim — built alongside a rigorous, honestly-reported test of whether a representation-space density signal can also flag unsupported claims.",
-      problem: "Large Language Models often state unsupported or fabricated claims with full confidence, and there's no fast way for a reader to check them against real sources.",
-      solution: "Built a claim-checking pipeline: the extension sends selected or pasted text to a FastAPI backend, which extracts individual claims, retrieves supporting or refuting evidence from Wikipedia and OpenAlex, and returns a per-claim verdict. Alongside the shipped verdict pipeline, ran a separate research track testing whether a representation-space density signal (kNN distance to a reference manifold) could serve as a model-free hallucination-risk score.",
-      features: [
-        "Chrome Extension (selection, popup & side panel)",
-        "Claim Extraction & Evidence Retrieval",
-        "Wikipedia + OpenAlex Source Search",
-        "Per-Claim Verdict Pipeline",
-        "Local History & Markdown/JSON Export",
-        "Research Mode: Density-Signal Evaluation"
-      ],
-      techStack: ["Python", "FastAPI", "TypeScript", "Chrome Extension APIs", "OpenRouter"],
-      architecture: ["Selected Text", "Claim Extraction", "Evidence Retrieval (Wikipedia/OpenAlex)", "Verdict Model", "Verdict + Confidence"],
-      challenges: "Keeping the shipped verdict pipeline honest about what it can and can't show: claim highlighting only matches text verbatim, a failed retrieval shows an explicit error instead of a false \"no sources\" result, and the experimental density score stays hidden until it's properly calibrated.",
-      lessonsLearned: "Testing the density-based signal across two fact-checking datasets (FEVER and AVeriTeC) showed it doesn't generalize — a modest signal on one dataset inverted on the other, and cross-dataset evaluation collapsed it to chance. Negative results are still results: the shipped verdict pipeline doesn't lean on a signal that doesn't hold up.",
-      futureScope: "Testing temporal conditions and full NLI baselines, and building richer structural control populations before revisiting any density-based signal.",
-      image: null,
-      githubUrl: "https://github.com/Piush2004/synthetic-silence" as string | null,
-      demoUrl: null,
-      type: "Open-Source Tool",
-      status: "Active"
-    },
-    {
-      id: "qsci-platform",
-      title: "QSCI Platform",
-      subtitle: "Quantum vs. Classical Benchmarking for Forecasting & Optimization",
-      description: "A rigorously audited research-and-product platform that benchmarks quantum approaches — variational quantum regression, quantum-assisted routing — against classical baselines for demand forecasting, inventory optimization, and risk, under a strict no-overclaiming discipline.",
-      problem: "Claims of \"quantum advantage\" in applied forecasting and optimization are common and rarely held to a rigorous, leakage-free, statistically honest comparison against a real classical baseline.",
-      solution: "Built a shared engine with a classical golden path and a quantum track (variational quantum regression, quantum-assisted routing), then audited every phase for data leakage, statistical validity, and fairness before any result was allowed into the final comparison — including explicitly flagging and discarding a leakage-affected early run rather than reporting it.",
-      features: [
-        "Classical vs. Quantum Benchmarking",
-        "Variational Quantum Regression (VQR)",
-        "Quantum-Assisted Routing",
-        "Leakage & Fairness Audits per Phase",
-        "Statistical Significance Testing (Diebold-Mariano)",
-        "Financial Impact & Confidence Scoring"
-      ],
-      techStack: ["Python", "Qiskit", "Jupyter", "FastAPI", "Next.js"],
-      architecture: ["Classical Baseline", "Quantum Circuit (VQR / Routing)", "Leakage & Fairness Audit", "Statistical Comparison", "Financial Impact Layer"],
-      challenges: "Catching a data-leakage bug in an early quantum forecasting run before it could skew the headline comparison, then re-running and auditing every later phase against one rule: no claim of quantum advantage without a real classical baseline and a leakage-free, statistically tested result.",
-      lessonsLearned: "Built a repo-wide discipline of auditing claims before trusting them: every number in the final comparison traces to a specific, already-audited experiment file, and unqualified phrases like \"quantum advantage\" or \"production ready\" are grepped out of the final notebook unless they appear as an explicit, qualified disclaimer.",
-      futureScope: "Extending the fairness and leakage-audit framework to new quantum subsystems as they're added, and continuing to benchmark against stronger classical baselines rather than claiming advantage by default.",
-      image: "/images/quantum.jpg",
-      githubUrl: "https://github.com/Piush2004/qsci-supply-chain-intelligence" as string | null,
-      demoUrl: null,
-      type: "Research Platform",
-      status: "Active"
-    }
   ],
   certifications: [
-    {
-      title: "AWS Cloud Practitioner Essentials",
-      issuer: "AWS Academy",
-      date: "2025",
-      credentialUrl: null
-    },
-    {
-      title: "Agentic AI in Action: RAG with LangChain",
-      issuer: "Skillsoft",
-      date: "2025",
-      credentialUrl: null
-    },
-    {
-      title: "Introduction to Business Analysis Using Spreadsheets: Basics",
-      issuer: "Coursera Project Network",
-      date: "2025",
-      credentialUrl: null
-    },
-    {
-      title: "Python for Data Science & Machine Learning: Zero to Hero",
-      issuer: "Udemy",
-      date: "2023",
-      credentialUrl: null
-    }
+    { title: "AWS Cloud Practitioner Essentials", issuer: "AWS Academy", date: "2025", credentialUrl: null },
+    { title: "Agentic AI in Action: RAG with LangChain", issuer: "Skillsoft", date: "2025", credentialUrl: null },
+    { title: "Business Analysis Using Spreadsheets: Basics", issuer: "Coursera Project Network", date: "2025", credentialUrl: null },
+    { title: "Python for Data Science & Machine Learning", issuer: "Udemy", date: "2023", credentialUrl: null },
   ],
-  skills: [
-    { category: "Languages", items: ["Python", "SQL"] },
-    { category: "Data Science & ML", items: ["Pandas", "NumPy", "Scikit-Learn", "Computer Vision"] },
-    { category: "AI & GenAI", items: ["LLMs", "LangGraph", "Ollama", "Generative AI", "AI Agents"] },
-    { category: "BI & Analytics", items: ["Advanced Excel", "Power BI", "Tableau", "Data Visualization"] },
-    { category: "Tools & Frameworks", items: ["Streamlit", "Git"] },
-    { category: "Domain", items: ["Business Intelligence", "Predictive Analytics", "Business Analysis"] }
-  ],
-  currentFocus: [
-    { title: "AI Agents", desc: "Building autonomous systems with Agentix.", icon: "Brain" },
-    { title: "Computer Vision", desc: "Researching visual AI and body tracking.", icon: "Eye" },
-    { title: "Backend Systems", desc: "Engineering scalable APIs in Python.", icon: "Layers" },
-    { title: "Generative AI", desc: "Working with LLMs and LangChain.", icon: "Sparkles" }
-  ]
 };
