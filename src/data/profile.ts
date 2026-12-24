@@ -229,7 +229,7 @@ const projects: Project[] = [
     description:
       "Retail demand forecasting and delivery routing, comparing classical machine learning with quantum methods.",
     finding:
-      "LightGBM trained on the full history had the lowest error. My first quantum result looked better than it was because of a data leak, which I found and corrected.",
+      "LightGBM trained on the full history had the lowest error. My first quantum test had a data leak, so I found it, fixed it and reran everything.",
     problem:
       "Quantum machine learning is often compared with weak baselines. I wanted a fair test on real retail demand, using the same target, the same horizon and no information from the future.",
     approach: [
@@ -306,11 +306,34 @@ export const profile = {
       example: "question-paper-intelligence",
     },
   ],
-  student: {
-    coursework: ["Machine Learning", "Deep Learning", "Computer Vision", "Data Structures"],
-    activity: "Member of the IEEE committee at CHRIST University, helping invite companies to its conference.",
-    languages: "English, Hindi and Bengali",
-  },
+  bio: [
+    "I’m Piush, an MSc Data Science student at CHRIST University in Bengaluru. I’m from the data side of things: my bachelor’s was in data science too, at Techno India University in Kolkata, and I spent most of a year cleaning and managing real business data as an intern before I started building models.",
+    "That work shaped how I build. A model is only as good as the data and the test behind it, so I spend as much time checking results as producing them. Several of my projects report that an idea didn’t work, or that I found a mistake in my own earlier result and fixed it.",
+    "These days I work mostly on retrieval and language models, and on making neural networks smaller. I take on freelance projects alongside my degree, and I’m looking for an AI or machine learning internship or role.",
+  ],
+  principles: [
+    { title: "Start with a simple baseline", text: "If a plain rule does the job as well as a model, I’ll tell you and use the rule." },
+    { title: "Report what was measured", text: "Every number on this site comes from a recorded run, and each project page lists its limits." },
+    { title: "Keep it checkable", text: "Answers cite their sources, code has tests, and experiments can be run again." },
+  ],
+  facts: [
+    ["Based in", "Bengaluru, India"],
+    ["Studying", "MSc Data Science, until May 2027"],
+    ["Languages", "English, Hindi and Bengali (native)"],
+    ["Campus", "IEEE committee member, CHRIST University"],
+    ["Award", "Second prize, Science Olympiad"],
+  ],
+  coursework: ["Machine Learning", "Deep Learning", "Computer Vision", "Data Structures"],
+  campus:
+    "I joined the IEEE committee at CHRIST University in December 2025. With a team of more than 20 people, we brought over 10 companies to our conference.",
+  otherWork: [
+    { title: "Silent Fleet Decision Desk", text: "Hackathon project that reads power-backup telemetry and ranks which customers to contact first.", href: "https://silent-fleet-decision-desk.vercel.app" },
+    { title: "CodeRAG Voice Engineer", text: "Ask about a codebase out loud, and get cited answers and tested code fixes.", href: "https://github.com/Piush2004/coderag-voice-engineer" },
+    { title: "Hospital Automation", text: "Prototype that handles appointments and reports with several cooperating AI agents.", href: "https://github.com/Piush2004/hospital-automation" },
+    { title: "FaceChain", text: "Hackathon proof of concept that matches faces and records the result so tampering shows.", href: "https://github.com/Piush2004/facechain-goa-hackathon" },
+    { title: "Sales Analysis Dashboard", text: "SQL data model and Power BI report covering revenue, products, customers and regions.", href: "https://github.com/Piush2004/sales-analysis-sql-powerbi" },
+    { title: "Dragons of the Realm", text: "A 3D dragon game that runs in the browser, because not everything has to be useful.", href: "https://github.com/Piush2004/dragons-of-the-realm" },
+  ],
   methods: [
     "RAG",
     "Hybrid search",
@@ -327,14 +350,20 @@ export const profile = {
       title: "Data Executive Intern",
       company: "Cybertoss Pvt. Ltd., Kolkata",
       duration: "Jun 2024 – May 2025",
-      description:
-        "Collected, cleaned and managed large datasets for analysis and reporting, and improved the team’s data processing workflows.",
+      points: [
+        "Collected, cleaned and managed large datasets so reports were accurate and consistent.",
+        "Researched and combined data from several sources to support business decisions.",
+        "Improved data processing workflows with other teams to deliver analysis on time.",
+      ],
     },
     {
       title: "Summer Intern",
       company: "RemarkSkill, KSHITIJ, IIT Kharagpur",
       duration: "Jun 2024",
-      description: "Trained in data analysis with Python and built interactive reports in Power BI.",
+      points: [
+        "Trained in data analysis with Pandas, NumPy and Matplotlib.",
+        "Built interactive reports in Power BI from real datasets.",
+      ],
     },
   ],
   education: [

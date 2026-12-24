@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return ["agentix", "cartsync-ai"].map((id) => ({
       source: `/projects/${id}`,
-      destination: "/#projects",
+      destination: "/projects",
       permanent: false,
     }));
   },

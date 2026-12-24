@@ -13,8 +13,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
-    ...profile.projects.map((project) => ({
-      url: `${siteUrl}/projects/${project.id}`,
+    ...[
+      '/about',
+      '/skills',
+      '/projects',
+      '/services',
+      '/contact',
+      ...profile.projects.flatMap(({ id }) => [`/projects/${id}`, `/projects/${id}/how-it-works`]),
+    ].map((path) => ({
+      url: `${siteUrl}${path}`,
       lastModified,
       changeFrequency: 'monthly' as const,
       priority: 0.8,

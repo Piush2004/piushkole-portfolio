@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ProjectNav from "@/components/ProjectNav";
 import ResultFigure from "@/components/ResultFigure";
 import Tags from "@/components/Tags";
 import { profile } from "@/data/profile";
@@ -55,9 +56,12 @@ export default async function ProjectPage({ params }: Props) {
       <p className="mt-6 max-w-[58ch] text-lg">{project.description}</p>
       {project.credit && <p className="mt-3 text-muted">{project.credit}</p>}
       <p className="mt-7 flex flex-wrap gap-3">
-        <a className="button button-primary" href={project.githubUrl}>Code on GitHub</a>
+        <Link className="button button-primary" href={`/projects/${id}/how-it-works`}>How it works</Link>
+        <a className="button" href={project.githubUrl}>Code on GitHub</a>
         {project.demoUrl && <a className="button" href={project.demoUrl}>Live results</a>}
       </p>
+
+      <ProjectNav id={id} current="overview" />
 
       <div className="my-12">
         <ResultFigure figure={project.figure} />
@@ -78,7 +82,7 @@ export default async function ProjectPage({ params }: Props) {
       <Section title="Tools"><Tags items={project.techStack} /></Section>
 
       <p className="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-line pt-8">
-        <Link className="link" href="/#projects">All projects</Link>
+        <Link className="link" href="/projects">All projects</Link>
         <Link className="link" href={`/projects/${next.id}`}>Next: {next.title}</Link>
       </p>
     </article>
