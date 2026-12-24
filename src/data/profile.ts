@@ -9,6 +9,7 @@ export type Point = {
 export type Figure = {
   title: string;
   note: string;
+  remark: string;
   domain: [number, number];
   ticks: { value: number; label: string }[];
   reference?: { value: number; label: string };
@@ -62,6 +63,7 @@ const projects: Project[] = [
     figure: {
       title: "Multi-hop questions with all the needed code retrieved",
       note: "pallets/click, 20 multi-hop questions, 8 chunks of context",
+      remark: "The call graph made the difference.",
       domain: [0, 0.6],
       ticks: [
         { value: 0, label: "0%" },
@@ -112,6 +114,7 @@ const projects: Project[] = [
     figure: {
       title: "ROC-AUC by weight precision",
       note: "Mean of five seeds, bars show one standard deviation. Axis starts at 0.84.",
+      remark: "Training for 4 bits wins most of it back.",
       domain: [0.84, 0.96],
       ticks: [
         { value: 0.84, label: "0.84" },
@@ -158,6 +161,7 @@ const projects: Project[] = [
     figure: {
       title: "How well density separates claims (AUROC)",
       note: "Bars show 95% confidence intervals",
+      remark: "Below chance. The signal flipped!",
       domain: [0.1, 0.7],
       ticks: [
         { value: 0.1, label: "0.1" },
@@ -201,6 +205,7 @@ const projects: Project[] = [
     figure: {
       title: "Pilot runs passing every structural check",
       note: "Three target papers, three seeds each",
+      remark: "The solver did this, not the model.",
       domain: [0, 9],
       ticks: [
         { value: 0, label: "0" },
@@ -244,6 +249,7 @@ const projects: Project[] = [
     figure: {
       title: "Forecast error (wMAPE, lower is better)",
       note: "One M5 series, 14-day horizon",
+      remark: "More history beat fancier maths.",
       domain: [0, 50],
       ticks: [
         { value: 0, label: "0%" },
@@ -263,10 +269,11 @@ const projects: Project[] = [
 
 export const profile = {
   name: "Piush Kole",
-  role: "AI Engineer",
-  headline: "I build machine learning systems and measure whether they work.",
+  role: "Data science student and freelance AI developer",
+  headline: "I study data science and build AI and machine learning projects for people who need them.",
   summary:
-    "I’m an MSc Data Science student at CHRIST University, Bengaluru, working on retrieval, language models and efficient deep learning. I’m looking for AI and machine learning engineering roles.",
+    "MSc Data Science student at CHRIST University, Bengaluru, freelancing in AI, machine learning and Python backends.",
+  availability: "Open to freelance projects and internships",
   contact: {
     emails: ["piushkole2004@gmail.com"],
     location: "Bengaluru, India",
@@ -279,6 +286,31 @@ export const profile = {
   },
   github: { username: "Piush2004" },
   projects,
+  services: [
+    {
+      title: "Search and chat over your documents",
+      description:
+        "A question-answering tool for your files or codebase that shows where each answer came from.",
+      example: "codeatlas",
+    },
+    {
+      title: "Machine learning models",
+      description:
+        "Prediction, forecasting or classification on your data, tested against a simple baseline so you know if it’s worth using.",
+      example: "qsci-platform",
+    },
+    {
+      title: "AI features and APIs",
+      description:
+        "A Python backend that puts a language model to work inside your product, with checks on what it returns.",
+      example: "question-paper-intelligence",
+    },
+  ],
+  student: {
+    coursework: ["Machine Learning", "Deep Learning", "Computer Vision", "Data Structures"],
+    activity: "Member of the IEEE committee at CHRIST University, helping invite companies to its conference.",
+    languages: "English, Hindi and Bengali",
+  },
   skills: [
     { category: "Deep learning", items: ["PyTorch", "Quantization", "Model evaluation", "hls4ml"] },
     { category: "LLMs and retrieval", items: ["RAG", "Hybrid search", "Reranking", "Embeddings", "Qdrant", "LangGraph", "Ollama"] },

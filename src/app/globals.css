@@ -3,15 +3,16 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-ink: #14233b;
+  --color-ink: #16294d;
   --color-muted: #55627a;
   --color-line: #dfe4ea;
   --color-mark: #93a0b3;
   --color-soft: #f4f6f9;
-  --color-accent: #7a1f35;
+  --color-accent: #b3202f;
+  --color-grid: #e3ebf6;
 
-  --font-serif: var(--font-stix), Georgia, serif;
-  --font-sans: var(--font-public), system-ui, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-hand: var(--font-kalam), cursive;
 }
 
 html {
@@ -29,8 +30,8 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -44,7 +45,7 @@ p {
 }
 
 ::selection {
-  background: #f0dfe3;
+  background: #d5e2f5;
 }
 
 @utility link {
@@ -55,6 +56,16 @@ p {
   &:hover {
     text-decoration-thickness: 2px;
   }
+}
+
+@utility graph-paper {
+  background-color: var(--color-white);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  background-position: -1px -1px;
+  border: 1px solid #cbd8ea;
 }
 
 @utility button {

@@ -50,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className="pt-14 sm:pt-20">
-      <h1 className="text-4xl leading-[1.1] tracking-[-0.01em] sm:text-5xl">{project.title}</h1>
+      <h1 className="text-4xl leading-[1.1] sm:text-6xl">{project.title}</h1>
       <p className="mt-2 text-muted">{project.area}</p>
       <p className="mt-6 max-w-[58ch] text-lg">{project.description}</p>
       {project.credit && <p className="mt-3 text-muted">{project.credit}</p>}
@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }: Props) {
         {project.demoUrl && <a className="button" href={project.demoUrl}>Live results</a>}
       </p>
 
-      <div className="my-12 rounded-2xl border border-line p-6 sm:p-10">
+      <div className="my-12">
         <ResultFigure figure={project.figure} />
       </div>
       {project.screenshot && (
@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }: Props) {
           {...project.screenshot}
           alt={project.screenshot.alt}
           sizes="(max-width: 70rem) 100vw, 70rem"
-          className="mb-12 h-auto w-full rounded-2xl border border-line"
+          className="mb-12 h-auto w-full rounded-lg border border-line"
         />
       )}
 

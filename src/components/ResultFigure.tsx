@@ -5,19 +5,19 @@ export default function ResultFigure({ figure }: { figure: Figure }) {
   const at = (value: number) => `${((value - min) / (max - min)) * 100}%`;
 
   return (
-    <figure>
+    <figure className="graph-paper rounded-lg p-5 sm:p-8">
       <figcaption className="mb-5">
         <span className="block font-semibold leading-snug">{figure.title}</span>
         <span className="mt-1 block text-sm text-muted">{figure.note}</span>
       </figcaption>
 
-      <div className="grid grid-cols-[minmax(0,9.5rem)_1fr_3.25rem] gap-x-4 text-sm sm:grid-cols-[11rem_1fr_3.25rem]">
+      <div className="grid grid-cols-[minmax(0,7rem)_1fr_2.75rem] gap-x-3 text-sm sm:grid-cols-[10.5rem_1fr_3.25rem] sm:gap-x-4">
         <ul className="contents">
           {figure.points.map((point) => (
             <li key={point.label} className="col-span-3 grid min-h-10 grid-cols-subgrid items-center">
               <span className={`leading-tight ${point.highlight ? "font-semibold" : ""}`}>{point.label}</span>
               <span aria-hidden className="relative h-full">
-                <span className="absolute inset-x-0 top-1/2 h-px bg-line" />
+                <span className="absolute inset-x-0 top-1/2 h-px bg-mark/50" />
                 {figure.reference && (
                   <span
                     className="absolute inset-y-0 border-l border-dashed border-muted"
@@ -48,10 +48,10 @@ export default function ResultFigure({ figure }: { figure: Figure }) {
         </ul>
 
         <div aria-hidden className="relative col-start-2 h-6 border-t border-mark text-xs text-muted">
-          {figure.ticks.map((tick) => (
+          {figure.ticks.map((tick, index) => (
             <span
               key={tick.value}
-              className="absolute top-1.5 -translate-x-1/2 whitespace-nowrap"
+              className={`absolute top-1.5 -translate-x-1/2 whitespace-nowrap ${index % 2 ? "max-sm:hidden" : ""}`}
               style={{ left: at(tick.value) }}
             >
               {tick.value === figure.reference?.value ? figure.reference.label : tick.label}
@@ -59,6 +59,7 @@ export default function ResultFigure({ figure }: { figure: Figure }) {
           ))}
         </div>
       </div>
+      <p className="mt-6 -rotate-1 text-right font-hand text-xl leading-tight text-accent">{figure.remark}</p>
     </figure>
   );
 }
